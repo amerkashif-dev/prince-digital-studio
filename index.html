@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prince Digital Studio</title>
+<meta name="description" content="Prince Digital Studio builds AI chatbots, business automations, web apps and games for small businesses. Based in Las Vegas, Nevada.">
+<meta property="og:title" content="Prince Digital Studio">
+<meta property="og:description" content="AI chatbots, business automations, web apps and games for small businesses.">
+<meta property="og:image" content="images/cafe-chatbot-demo.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232dd4bf'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='800' text-anchor='middle' fill='%230b1024'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a small, confident studio talking straight to local business owners.
+   IDEA: the site behaves like the product: a live chat widget answering a customer.
+   PICTURE: a working chat window in the hero, playing a real café demo conversation.
+   COLOUR and TYPE: the studio's own brand from its Fiverr images: night navy, teal, violet accent; Inter.
+   LAYOUT: full-width navy bands, hero with the chat picture, then services, work, packages, steps, about, contact. */
+:root{color-scheme:dark;--bg:#0f1430;--bg2:#141b3d;--panel:#1a2250;--line:#2a346a;--ink:#eef1ff;--mute:#a3abd6;--teal:#2dd4bf;--violet:#8b5cf6;--cream:#f4ede2;--forest:#1f4d3d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.alt{background:var(--bg2)}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.4vw,58px)}
+h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:14px}
+h3{font-size:20px;font-weight:600;line-height:1.3}
+p{margin:0 0 14px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:620px}
+.sub{color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(15,20,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);max-width:1280px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.01em}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--teal);color:#0b1024;display:grid;place-items:center;font-weight:800;font-size:19px;flex:none}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+.links a:hover{color:var(--ink);background:var(--panel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:0;font-size:16px}
+.btn.main{background:var(--violet);color:#fff}
+.btn.main:hover{background:#7c4df0}
+.btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 88% 0%,#22306e 0%,transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1 span{color:var(--teal)}
+.hero .lead{margin:18px 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.ticks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:12px;align-items:center;font-weight:500}
+.ticks li::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230b1024' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+
+/* chat picture */
+.chat{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),12px 12px 0 #0a0e24;color:#1d2433;max-width:460px;margin-left:auto;width:100%}
+.chat-top{background:var(--forest);color:#fff;display:flex;align-items:center;gap:12px;padding:14px 18px}
+.av{width:42px;height:42px;border-radius:50%;background:#f6a54c;color:#2a1a05;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.chat-top b{display:block;font-size:16px}
+.chat-top small{color:#cfe6dc;font-size:13px}
+.chat-top small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin-right:6px}
+.tag{margin-left:auto;background:#f6a54c;color:#2a1a05;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.msgs{height:360px;padding:16px;display:flex;flex-direction:column;gap:10px;overflow:hidden;justify-content:flex-end;background:#fff}
+.m{max-width:82%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;animation:pop .35s ease both}
+.m.bot{background:var(--cream);align-self:flex-start;border-bottom-left-radius:6px}
+.m.you{background:var(--forest);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.m.typing{display:flex;gap:5px;padding:14px}
+.m.typing i{width:7px;height:7px;border-radius:50%;background:#8c8475;animation:blink 1s infinite}
+.m.typing i:nth-child(2){animation-delay:.15s}.m.typing i:nth-child(3){animation-delay:.3s}
+.chat-in{display:flex;gap:10px;align-items:center;margin:0 14px 14px;border:2px solid #e2d9c9;border-radius:999px;padding:8px 8px 8px 16px;color:#857d70;font-size:14px;background:#fbf8f2}
+.chat-in span{flex:1}
+.send{width:34px;height:34px;border-radius:50%;background:#f6a54c;display:grid;place-items:center;color:#2a1a05;font-weight:800}
+.note{margin:14px 0 0;text-align:right}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.m{animation:none}.m.typing i{animation:none}html{scroll-behavior:auto}}
+
+/* cards */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:34px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card p{color:var(--mute);margin:10px 0 0}
+.ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;background:rgba(45,212,191,.14)}
+.ic svg{width:26px;height:26px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* work */
+.work{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:34px}
+.shots{display:grid;gap:16px}
+.shots img{border-radius:16px;border:1px solid var(--line);width:100%;height:auto}
+.work ul{padding-left:20px;color:var(--mute);margin:0 0 16px}
+.work li{margin-bottom:6px}
+
+/* packages */
+.pk{display:flex;flex-direction:column}
+.pk.hot{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet)}
+.price{font-size:40px;font-weight:800;margin:8px 0 2px;color:var(--ink)}
+.price small{font-size:15px;font-weight:500;color:var(--mute)}
+.pk ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;color:var(--mute);font-size:15px}
+.pk li{padding-left:22px;position:relative}
+.pk li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.pill{align-self:flex-start;background:var(--violet);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:22px 22px 22px 76px;background:var(--panel);border-radius:16px;border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:22px;top:20px;width:38px;height:38px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font-weight:800}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--mute);font-size:15px}
+
+/* about + contact */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.contact{background:linear-gradient(135deg,#1c2560,#141b3d);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,4vw,40px)}
+.row{display:flex;gap:14px;align-items:center;padding:16px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.row:first-of-type{border-top:0}
+.row .k{width:90px;color:var(--mute);font-size:14px;flex:none}
+.row a,.row .v{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.copy{margin-left:auto;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:999px;min-height:44px;padding:8px 16px;font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:hover{border-color:var(--teal)}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,18px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+
+@media (max-width:860px){
+  .hero .wrap,.work,.split{grid-template-columns:minmax(0,1fr)}
+  .chat{margin:0 auto}
+  .note{text-align:center}
+}
+@media (max-width:600px){
+  .links{width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap}
+  .links a{flex:none;padding:8px 10px}
+  .msgs{height:320px}
+  .m{font-size:14px}
+  .row .k{width:100%}
+  .copy{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">P</span>Prince Digital Studio</a>
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#packages">Packages</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>AI chatbots and automations for <span>small businesses</span></h1>
+      <p class="lead">Prince Digital Studio builds chatbots that answer your customers and capture leads 24/7, plus the automations, apps and games that help a small business run smarter.</p>
+      <div class="ctas">
+        <a class="btn main" href="#contact">Start a project</a>
+        <a class="btn ghost" href="#work">See the demo</a>
+      </div>
+      <ul class="ticks">
+        <li>Trained on your own business info</li>
+        <li>Collects names, emails and phone numbers</li>
+        <li>Works on WordPress, Wix, Shopify and more</li>
+      </ul>
+    </div>
+    <figure style="margin:0">
+      <div class="chat" role="img" aria-label="A sample chat: a customer asks a café chatbot about Sunday hours and orders a birthday cake.">
+        <div class="chat-top">
+          <span class="av">JR</span>
+          <div><b>Juniper &amp; Rye Assistant</b><small>Online 24/7</small></div>
+          <span class="tag">Live demo</span>
+        </div>
+        <div class="msgs" id="msgs"></div>
+        <div class="chat-in" aria-hidden="true"><span>Ask about hours, menu, cakes...</span><b class="send">&gt;</b></div>
+      </div>
+      <figcaption class="small note">Juniper &amp; Rye Café is a made-up business for this demo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" id="services">
+  <div class="wrap">
+    <h2>What the studio builds</h2>
+    <p class="lead">Practical tools for owners who would rather spend their time on customers than on busywork.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div>
+        <h3>AI chatbots</h3>
+        <p>A website assistant that answers questions about your hours, prices and services, and hands you every lead.</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h6M4 17h10"/><path d="M17 5l3 2-3 2M14 15l3 2 3-2"/><circle cx="17" cy="12" r="1.5"/></svg></div>
+        <h3>Business automations</h3>
+        <p>Workflows with Zapier, Make or n8n, like sending a new form lead to a Google Sheet and emailing you at the same time.</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div>
+        <h3>Web and mobile apps</h3>
+        <p>Simple, focused apps for the web and phones, from booking tools to learning apps.</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 9h12a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.3 2.1L14.5 15h-5l-1.2 1.6A3.5 3.5 0 0 1 2 14.5V13a4 4 0 0 1 4-4z"/><path d="M7 12v3M5.5 13.5h3M16 12.5h.01M18 14.5h.01"/></svg></div>
+        <h3>Games</h3>
+        <p>Original games for the web and Windows, built with modern 3D tools.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Recent work</h2>
+    <p class="lead">A working chatbot built for a sample café, to show exactly what a small business gets.</p>
+    <div class="work">
+      <div class="shots">
+        <img src="images/cafe-chatbot-demo.png" width="1280" height="769" alt="The café chatbot demo answering a customer about Sunday hours and taking a birthday cake order." loading="lazy">
+        <img src="images/lead-capture.png" width="1280" height="769" alt="Three sample leads the café chatbot captured: a cake order, a catering request and a patio booking." loading="lazy">
+      </div>
+      <div>
+        <h3>Café chatbot demo</h3>
+        <p class="sub" style="margin-top:10px">A chatbot for Juniper &amp; Rye Café, a made-up Las Vegas café. It answers customers from the café's own information and turns questions into orders while the owner sleeps.</p>
+        <ul>
+          <li>Hours, menu, prices and allergy questions</li>
+          <li>Cake, catering and patio requests with date and contact</li>
+          <li>Every lead sent straight to the owner</li>
+        </ul>
+        <div class="ctas">
+          <a class="btn main" href="https://claude.ai/artifact/MWc9RSaSLTurfy7G9rCzwc" rel="noopener">Try the live demo</a>
+          <a class="btn ghost" href="#contact">Get one for your business</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="packages">
+  <div class="wrap">
+    <h2>Chatbot packages</h2>
+    <p class="lead">Clear, fixed prices. Tell me about your business and I'll recommend the right one.</p>
+    <div class="grid">
+      <article class="card pk">
+        <h3>Starter FAQ Bot</h3>
+        <div class="price">$60</div>
+        <span class="small">Delivered in 3 days</span>
+        <ul>
+          <li>Trained on up to 5 pages or 1 document</li>
+          <li>Answers your common questions</li>
+          <li>Branded chat widget</li>
+          <li>Install help on 1 website</li>
+          <li>2 revisions, 7 days of support</li>
+        </ul>
+      </article>
+      <article class="card pk hot">
+        <span class="pill">Most popular</span>
+        <h3>Lead Capture Bot</h3>
+        <div class="price">$150</div>
+        <span class="small">Delivered in 5 days</span>
+        <ul>
+          <li>Trained on up to 20 pages plus documents</li>
+          <li>Leads sent to your email or Google Sheets</li>
+          <li>Booking link inside the chat</li>
+          <li>Hand-off to you by email</li>
+          <li>3 revisions, 14 days of support</li>
+        </ul>
+      </article>
+      <article class="card pk">
+        <h3>Business AI Assistant</h3>
+        <div class="price">$300</div>
+        <span class="small">Delivered in 7 days</span>
+        <ul>
+          <li>Trained on your full site plus documents</li>
+          <li>Leads sent to your CRM, Zapier or Make</li>
+          <li>Booking tool integration, like Calendly</li>
+          <li>Up to 3 languages and a daily lead summary</li>
+          <li>4 revisions, 30 days of support</li>
+        </ul>
+      </article>
+    </div>
+    <p class="small" style="margin-top:20px">The AI runs on your own account with the AI provider, so chat usage is billed to you directly. I'll explain the expected cost before you order.</p>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Tell me about your business</b><span>Send your website and any FAQs, price lists or documents.</span></li>
+      <li><b>I build and test it</b><span>Your bot learns your business and sounds like you.</span></li>
+      <li><b>You review it</b><span>Try it out and ask for changes.</span></li>
+      <li><b>It goes live</b><span>I help you install it on your site.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt" id="about">
+  <div class="wrap split">
+    <div>
+      <h2>About the studio</h2>
+      <p class="lead">Prince Digital Studio is a small studio in Las Vegas, Nevada, started in 2026 by Prince K.</p>
+      <p class="sub">The studio builds AI chatbots, business automations, web apps and games. The focus is small businesses like restaurants, salons, contractors, clinics and local shops, with clear communication, fast replies and tools that sound like your business, not a robot.</p>
+    </div>
+    <div class="contact" id="contact">
+      <h2 style="font-size:30px">Let's talk about your project</h2>
+      <p class="sub">Email me about your business, or order through Fiverr.</p>
+      <div class="row">
+        <span class="k">Email</span>
+        <a href="mailto:hello.princedigitalstudio@gmail.com" id="mail">hello.princedigitalstudio@gmail.com</a>
+        <button class="copy" type="button" id="copy">Copy</button>
+      </div>
+      <div class="row">
+        <span class="k">Fiverr</span>
+        <a href="https://www.fiverr.com/prince_build_ai" rel="noopener">fiverr.com/prince_build_ai</a>
+      </div>
+      <div class="row">
+        <span class="k">Based in</span>
+        <span class="v">Las Vegas, Nevada</span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Prince Digital Studio</span>
+    <span>AI chatbots, automations, apps and games</span>
+  </div>
+</footer>
+
+<script>
+{
+  const box = document.getElementById('msgs');
+  const lines = [
+    ['you', 'Are you open Sunday?'],
+    ['bot', 'Yes! Saturday and Sunday we’re open 7:30 AM to 4 PM.'],
+    ['you', 'I need a birthday cake'],
+    ['bot', 'I’d love to help! Our 8 inch starts at $52, with 72 hours notice. What size and flavor?'],
+    ['you', '8 inch chocolate, for Dec 12'],
+    ['bot', 'Great. What name and the best phone or email to reach you?'],
+    ['you', 'Maria, 702-555-0198'],
+    ['bot', 'Thanks, Maria! I’ve sent your request to the café team. They’ll confirm within one business day.']
+  ];
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const add = (who, text) => {
+    const d = document.createElement('div');
+    d.className = 'm ' + who;
+    d.textContent = text;
+    box.appendChild(d);
+    while (box.children.length > 6) box.removeChild(box.firstChild);
+    return d;
+  };
+  if (reduce) {
+    lines.slice(-6).forEach(l => add(l[0], l[1]));
+  } else {
+    let i = 0;
+    const step = () => {
+      if (i >= lines.length) { setTimeout(() => { box.innerHTML = ''; i = 0; step(); }, 4000); return; }
+      const [who, text] = lines[i++];
+      if (who === 'bot') {
+        const t = document.createElement('div');
+        t.className = 'm bot typing';
+        t.innerHTML = '<i></i><i></i><i></i>';
+        box.appendChild(t);
+        setTimeout(() => { t.remove(); add(who, text); setTimeout(step, 1400); }, 1100);
+      } else {
+        add(who, text); setTimeout(step, 900);
+      }
+    };
+    step();
+  }
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', async () => {
+    const addr = document.getElementById('mail').textContent;
+    try { await navigator.clipboard.writeText(addr); btn.textContent = 'Copied'; }
+    catch (e) { btn.textContent = 'Select and copy'; }
+    setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+  });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
